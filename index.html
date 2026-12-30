@@ -125,6 +125,7 @@
       text-decoration: none;
       transition: color .15s ease, opacity .15s ease;
     }
+
     .email:hover { color: #fff; }
 
     .copyright {
@@ -174,7 +175,6 @@
       }
 
       .copy p + p { margin-top: 22px; }
-      .social-links { bottom: max(47px, calc(env(safe-area-inset-bottom) + 25px)); }
       .copyright { bottom: max(22px, env(safe-area-inset-bottom)); }
     }
 
@@ -188,36 +188,9 @@
     @media (prefers-reduced-motion: reduce) {
       .letter-lit, .email { transition: none; }
     }
-  
+
     a { color: inherit; text-decoration: none; }
     a:hover { text-decoration: none; }
-
-  
-    .social-links {
-      position: absolute;
-      bottom: max(54px, calc(env(safe-area-inset-bottom) + 24px));
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-    }
-    .social-links a {
-      display: inline-flex;
-      color: inherit;
-      opacity: .66;
-      transition: opacity .18s ease;
-    }
-    .social-links a:hover {
-      opacity: 1;
-    }
-    .social-links svg {
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
-    }
-
   </style>
 
   <meta name="description" content="Independent and arthouse film distribution. New York.">
@@ -234,12 +207,11 @@
   <meta property="og:image" content="https://midnightotm.com/assets/Sharing.png">
   <meta property="og:image:alt" content="Midnight on the Moon">
 
-  <!-- X / Twitter -->
+  <!-- X / Twitter sharing previews -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Midnight on the Moon">
   <meta name="twitter:description" content="Independent and arthouse film distribution. New York.">
   <meta name="twitter:image" content="https://midnightotm.com/assets/Sharing.png">
-  <meta name="twitter:site" content="@midnightotm">
 
   <!-- Organization metadata -->
   <script type="application/ld+json">
@@ -249,11 +221,7 @@
     "name": "Midnight on the Moon",
     "url": "https://midnightotm.com/",
     "email": "hello@midnightotm.com",
-    "description": "Independent and arthouse film distribution. New York.",
-    "sameAs": [
-      "https://www.instagram.com/midnightotm/",
-      "https://x.com/midnightotm"
-    ]
+    "description": "Independent and arthouse film distribution. New York."
   }
   </script>
 
@@ -283,21 +251,7 @@
       </div>
     </section>
 
-
-    <div class="social-links" aria-label="Social links">
-      <a href="https://www.instagram.com/midnightotm/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5ZM17.75 5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/>
-        </svg>
-      </a>
-      <a href="https://x.com/midnightotm" aria-label="X" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.6 22H3.5l7.3-8.4L1.5 2h6.2l4.3 5.8L18.9 2Zm-1.1 18h1.7L6.8 3.9H5L17.8 20Z"/>
-        </svg>
-      </a>
-    </div>
-
-    <div class="copyright">© Midnight on the Moon 2026</div>
+    <div class="copyright">© Midnight on the Moon 2027</div>
   </main>
 
   <script>
@@ -306,11 +260,13 @@
       if (!canHover.matches) return;
 
       const letters = [...document.querySelectorAll('.letter-lit')];
+
       // Exact horizontal bounds of each letter in the supplied MIDNIGHT artwork.
       const bounds = [
         [0, 318], [340, 410], [433, 691], [714, 973],
         [995, 1066], [1088, 1362], [1384, 1634], [1657, 1905]
       ];
+
       const artWidth = 1906;
       let active = -1;
 
